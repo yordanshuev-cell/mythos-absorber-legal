@@ -51,6 +51,9 @@ h2{font-size:clamp(22px,3.4vw,30px);color:var(--gold);margin:56px 0 18px;text-al
 .steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 62px;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--gold2);color:#1b1408;font:700 16px/32px system-ui,sans-serif;text-align:center}
 .warn{border-color:#6b2a22;background:#1d100d}
+.social{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.social a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--gold2);border-radius:999px;color:var(--gold);text-decoration:none;font:700 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.02em}
+.social a:hover,.social a:focus-visible{background:rgba(201,162,82,.14)}
 footer{margin:64px 0 0;border-top:1px solid var(--line);padding:22px 0 40px;font:14px/1.6 system-ui,sans-serif;color:var(--muted);text-align:center}
 footer a{margin:0 8px;white-space:nowrap}
 [data-l="bg"]{display:none}
@@ -160,6 +163,17 @@ html[lang="bg"] [data-l="en"]{display:none}
       <a class="btn line" href="mailto:mythosrise.support@gmail.com?subject=Mythos%20Absorber%20bug"><span data-l="en">Report a bug</span><span data-l="bg">Докладвай бъг</span></a>
     </div>
   </div>
+
+  <h2 id="follow"><span data-l="en">Follow the game</span><span data-l="bg">Последвай играта</span></h2>
+  <div class="social">
+    <a href="https://discord.gg/sPuCFnCMfg" rel="noopener">Discord</a>
+    <a href="https://www.youtube.com/@MythosAbsorber" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/mythosabsorber.game" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@mythosabsorber" rel="noopener">TikTok</a>
+    <a href="https://x.com/JShuev" rel="noopener">X</a>
+    <a href="https://www.facebook.com/profile.php?id=61597136543527" rel="noopener">Facebook</a>
+  </div>
+  <p class="note" style="text-align:center"><span data-l="en">A new clip from the game every day. Questions and bug reports go to Discord.</span><span data-l="bg">Нов клип от играта всеки ден. Въпроси и доклади за бъгове – в Discord.</span></p>
 
   <footer>
     <div>

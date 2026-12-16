@@ -4,181 +4,470 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mythos Absorber — beat a god, absorb its power</title>
-<meta name="description" content="Mythos Absorber is a hardcore mythology RPG for Android. Fight the gods of Olympus on a chessboard, absorb their powers, and survive 130 levels on five lives.">
-<meta property="og:title" content="Mythos Absorber">
-<meta property="og:description" content="Beat a god. Absorb its power. A hardcore mythology RPG for Android.">
+<meta name="description" content="Mythos Absorber is a mythology RPG for Android. Climb Olympus, defeat mythical creatures and gods, and absorb their power. Coming soon to Google Play. Free to play.">
+<meta property="og:title" content="Mythos Absorber — beat a god, absorb its power">
+<meta property="og:description" content="Climb Olympus. Defeat gods and mythical creatures. Absorb their power. Coming soon to Google Play for Android.">
 <meta property="og:image" content="https://yordanshuev-cell.github.io/mythos-absorber-legal/img/hero.jpg">
+<meta property="og:url" content="https://yordanshuev-cell.github.io/mythos-absorber-legal/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0907">
+<link rel="canonical" href="https://yordanshuev-cell.github.io/mythos-absorber-legal/">
 <link rel="icon" href="img/favicon.png">
+<link rel="preload" href="fonts/Cinzel-normal-400_900-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-olympus.webp" imagesrcset="img/hero-olympus-960.webp 960w, img/hero-olympus.webp 1792w" imagesizes="100vw">
 <style>
-:root{--bg:#0f0c09;--panel:#1a1510;--line:#3a2f20;--gold:#f1cf7e;--gold2:#c9a252;--fg:#f3ead6;--muted:#b9ab90;--red:#c0392b}
+@font-face{font-family:"Cinzel";src:url("fonts/Cinzel-normal-400_900-latin.woff2") format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Philosopher";src:url("fonts/Philosopher-normal-700-latin.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Philosopher";src:url("fonts/Philosopher-normal-700-cyrillic.woff2") format("woff2");font-weight:700;font-display:swap;unicode-range:U+0400-052F,U+2DE0-2DFF,U+A640-A69F}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-normal-400_700-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url("fonts/SourceSans3-normal-400_700-cyrillic.woff2") format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0400-052F,U+2DE0-2DFF,U+A640-A69F}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/CormorantGaramond-italic-500-latin.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/CormorantGaramond-italic-500-cyrillic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap;unicode-range:U+0400-052F,U+2DE0-2DFF,U+A640-A69F}
+
+:root{
+  --bg:#0b0907;--bg2:#110d0a;--panel:#17120e;--panel2:#1e1812;
+  --line:rgba(201,162,82,.22);--line2:rgba(201,162,82,.45);
+  --gold:#f1cf7e;--gold2:#c9a252;--gold3:#8c6d2f;
+  --fg:#f3ead6;--muted:#b9ab90;--marble:#e9e2d2;
+  --display:"Cinzel","Philosopher",Georgia,"Times New Roman",serif;
+  --serif:"Philosopher",Georgia,"Times New Roman",serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{max-width:100%}
 a{color:var(--gold)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--gold);text-decoration:none}
-.brand img{width:36px;height:36px;border-radius:9px;border:1px solid var(--gold2)}
-.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.lang button{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;padding:6px 12px;cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--gold2);color:#1b1408;font-weight:700}
-.hero{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000}
-.hero img{display:block;width:100%;height:auto}
-.intro{text-align:center;padding:34px 0 8px}
-h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:0 0 12px;letter-spacing:.02em;color:var(--gold);text-wrap:balance}
-.lead{font-size:clamp(17px,2.4vw,20px);color:var(--fg);max-width:40em;margin:0 auto 22px;text-wrap:pretty}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--gold);color:#1b1408;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:12px}
+
+/* header */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(11,9,7,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 14px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-decoration:none;white-space:nowrap}
+.brand img{width:38px;height:38px;border-radius:10px;border:1px solid var(--gold2);box-shadow:0 0 18px rgba(201,162,82,.25)}
+.nav{display:none;gap:22px}
+.nav a{color:var(--muted);text-decoration:none;font-size:15px;letter-spacing:.03em}
+.nav a:hover{color:var(--gold)}
+.lang{display:flex;border:1px solid var(--line2);border-radius:999px;overflow:hidden;flex:none}
+.lang button{background:none;border:0;color:var(--muted);font:600 13px/1 var(--body);padding:8px 13px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:linear-gradient(#f6dc97,#c9a252);color:#1b1408}
+
+/* hero */
+.hero{position:relative;isolation:isolate;min-height:min(92vh,860px);display:flex;align-items:flex-end;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,9,7,.35) 0%,rgba(11,9,7,.15) 30%,rgba(11,9,7,.82) 72%,var(--bg) 100%),radial-gradient(120% 80% at 50% 100%,rgba(11,9,7,.55),transparent 70%)}
+.hero-in{padding:120px 0 44px;text-align:center;width:100%}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font:600 13px/1 var(--body);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.eyebrow::before,.eyebrow::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2))}
+.eyebrow::after{background:linear-gradient(90deg,var(--gold2),transparent)}
+h1{font:700 clamp(38px,8vw,84px)/1.02 var(--display);letter-spacing:.04em;margin:0 0 14px;color:var(--marble);text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.7)}
+h1 span.g{display:block;font-size:.46em;letter-spacing:.2em;text-transform:uppercase;margin-top:14px;background:linear-gradient(180deg,#fbe7ae,#c9a252);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,2.2vw,21px);max-width:40em;margin:0 auto 26px;color:#efe6d2;text-wrap:pretty;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+
+/* countdown */
+.count{max-width:640px;margin:0 auto 26px;padding:18px 16px 16px;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(180deg,rgba(30,24,18,.86),rgba(17,13,10,.9));box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(241,207,126,.12)}
+.count .lbl{margin:0 0 10px;font:700 13px/1.3 var(--display);letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.unit{padding:10px 4px 8px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.unit b{display:block;font:700 clamp(28px,6.4vw,46px)/1 var(--display);color:var(--marble);font-variant-numeric:tabular-nums}
+.unit span{display:block;margin-top:6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.count .date{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.count .soon{display:none;margin:0;font:700 clamp(22px,4vw,32px)/1.2 var(--display);color:var(--gold)}
+.count.live .clock,.count.live .lbl{display:none}
+.count.live .soon{display:block}
+
 .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;letter-spacing:.02em}
-.btn.gold{background:linear-gradient(#f6dc97,#c9a252);color:#1b1408;box-shadow:0 6px 22px rgba(201,162,82,.28)}
-.btn.line{border:1px solid var(--gold2);color:var(--gold)}
-.note{margin-top:12px;font-size:14px;color:var(--muted)}
-h2{font-size:clamp(22px,3.4vw,30px);color:var(--gold);margin:56px 0 18px;text-align:center;letter-spacing:.04em}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 0}
-.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 10px;text-align:center}
-.fact b{display:block;font-size:30px;color:var(--gold);line-height:1.1;font-variant-numeric:tabular-nums}
-.fact span{font:13px/1.3 system-ui,sans-serif;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-.card h3{margin:0 0 6px;font-size:19px;color:var(--gold)}
-.card p{margin:0;color:var(--fg);font-size:15.5px}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.shots figure{margin:0}
-.shots img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--gold2);background:#000}
-.shots figcaption{font:13px/1.35 system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:8px}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:0;margin:0;list-style:none}
-.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 62px;position:relative}
-.steps li::before{content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;background:var(--gold2);color:#1b1408;font:700 16px/32px system-ui,sans-serif;text-align:center}
-.warn{border-color:#6b2a22;background:#1d100d}
-footer{margin:64px 0 0;border-top:1px solid var(--line);padding:22px 0 40px;font:14px/1.6 system-ui,sans-serif;color:var(--muted);text-align:center}
-footer a{margin:0 8px;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:12px;font:700 16px/1 var(--body);text-decoration:none;letter-spacing:.03em;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.gold{background:linear-gradient(#f6dc97,#c9a252);color:#1b1408;box-shadow:0 8px 26px rgba(201,162,82,.32)}
+.btn.gold:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(201,162,82,.42)}
+.btn.line{border:1px solid var(--gold2);color:var(--gold);background:rgba(11,9,7,.4)}
+.btn.line:hover{background:rgba(201,162,82,.14)}
+.hero .note{margin:14px 0 0;font-size:14px;color:var(--muted)}
+
+/* sections */
+section{position:relative}
+.sec{padding:76px 0 8px}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 34px}
+.kicker{margin:0 0 8px;font:600 12px/1 var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+h2{font:700 clamp(26px,4vw,40px)/1.15 var(--display);letter-spacing:.04em;color:var(--gold);margin:0 0 12px;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted);font-size:17px;text-wrap:pretty}
+.rule{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 0;color:var(--gold2)}
+.rule::before,.rule::after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold3))}
+.rule::after{background:linear-gradient(90deg,var(--gold3),transparent)}
+.rule i{width:7px;height:7px;transform:rotate(45deg);border:1px solid var(--gold2);display:block}
+
+/* news */
+.news{display:grid;gap:18px}
+.feature{display:grid;gap:0;border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.feature .ph{position:relative;min-height:220px;background:#000}
+.feature .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.feature .tx{padding:26px 24px 28px}
+.badge{display:inline-block;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);font:700 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);background:rgba(201,162,82,.08)}
+.feature h3{font:700 clamp(22px,3vw,30px)/1.2 var(--display);margin:14px 0 10px;color:var(--marble)}
+.feature p{margin:0;color:#e6dcc6}
+.cards{display:grid;grid-template-columns:1fr;gap:14px}
+.card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px 20px 20px;transition:border-color .2s ease,transform .2s ease}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;color:var(--gold);background:radial-gradient(circle at 30% 25%,rgba(241,207,126,.22),rgba(201,162,82,.06));border:1px solid var(--line2)}
+.card .ic svg{width:24px;height:24px}
+.card h3{margin:0 0 6px;font:700 19px/1.25 var(--serif);color:var(--gold);letter-spacing:.02em}
+.card p{margin:0;color:#e3d9c3;font-size:15.5px}
+.card.story{border-color:#5a2330;background:linear-gradient(180deg,#22101a,#150b0f)}
+.card.story h3{color:#f0b9a8}
+.card.story .ic{color:#f0b9a8;border-color:rgba(200,80,90,.45);background:radial-gradient(circle at 30% 25%,rgba(190,60,80,.28),rgba(120,30,50,.08))}
+
+/* clips */
+.clips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.clip{margin:0}
+.clip .frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 14px 40px rgba(0,0,0,.45);aspect-ratio:9/16}
+.clip video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+.clip figcaption{padding:10px 4px 0;text-align:center}
+.clip figcaption b{display:block;font:700 16px/1.3 var(--serif);color:var(--gold)}
+.clip figcaption span{display:block;font-size:13.5px;color:var(--muted)}
+.clips-note{text-align:center;margin:22px 0 0;color:var(--muted);font-size:14px}
+
+/* story */
+.saga{display:grid;gap:22px;align-items:center;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#160d12,#0e0a0c)}
+.saga .ph img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;object-position:50% 35%}
+.saga .tx{padding:6px 22px 28px}
+.saga ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:16px}
+.saga li{counter-increment:s;position:relative;padding-left:48px}
+.saga li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 15px/1 var(--display);color:var(--gold);border:1px solid var(--line2);background:rgba(201,162,82,.08)}
+.saga li b{display:block;font:700 18px/1.3 var(--serif);color:var(--marble)}
+.saga li span{color:#d9cfba;font-size:15.5px}
+.saga .quote{margin:22px 0 0;padding-left:16px;border-left:2px solid #8e3040;font:italic 500 20px/1.4 "Cormorant Garamond",Georgia,serif;color:#f0cfc4}
+
+/* how */
+.steps{counter-reset:s;display:grid;grid-template-columns:1fr;gap:14px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:22px 20px 20px 70px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.steps li::before{content:counter(s);position:absolute;left:20px;top:20px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 16px/1 var(--display);color:#1b1408;background:linear-gradient(#f6dc97,#c9a252)}
+.steps b{color:var(--gold)}
+
+/* follow */
+.follow{margin-top:70px;padding:40px 20px;border:1px solid var(--line2);border-radius:24px;text-align:center;background:linear-gradient(180deg,rgba(30,24,18,.9),rgba(14,11,8,.95)),url("img/olympus-hall.webp") center/cover;background-blend-mode:multiply}
+.social{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:820px;margin:22px auto 0}
+.social a{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;border:1px solid var(--line2);border-radius:14px;color:var(--fg);text-decoration:none;background:rgba(11,9,7,.55);text-align:left;transition:background .18s ease,transform .18s ease,border-color .18s ease}
+.social a:hover{background:rgba(201,162,82,.14);border-color:var(--gold);transform:translateY(-1px)}
+.social svg{width:26px;height:26px;flex:none;color:var(--gold)}
+.social b{display:block;font-size:16px;line-height:1.2}
+.social small{display:block;color:var(--muted);font-size:13px;line-height:1.2;margin-top:2px}
+.follow .note{margin:18px 0 0;color:var(--muted);font-size:14px}
+
+/* footer */
+footer{margin:64px 0 0;border-top:1px solid var(--line);padding:30px 0 40px;font-size:14.5px;color:var(--muted);text-align:center}
+.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+footer a{color:var(--gold);text-decoration:none;white-space:nowrap}
+footer a:hover{text-decoration:underline}
+.legal{margin-top:18px;padding-top:16px;border-top:1px solid rgba(201,162,82,.1);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px}
+.legal a{font-weight:600}
+footer .copy{margin-top:16px}
+
 [data-l="bg"]{display:none}
 html[lang="bg"] [data-l="bg"]{display:revert}
 html[lang="bg"] [data-l="en"]{display:none}
-@media (max-width:820px){.grid,.steps{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.facts{grid-template-columns:repeat(2,1fr)}}
+html[lang="bg"] h1,html[lang="bg"] h2,html[lang="bg"] .count .lbl,html[lang="bg"] .count .soon,html[lang="bg"] .unit b,html[lang="bg"] .brand,html[lang="bg"] .feature h3,html[lang="bg"] .saga li::before,html[lang="bg"] .steps li::before{font-family:var(--serif)}
+html[lang="bg"] h1{letter-spacing:.01em}
+html[lang="bg"] h1 span.g{letter-spacing:.1em}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (min-width:640px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .social{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .clips{grid-template-columns:repeat(4,1fr);gap:18px}
+}
+@media (min-width:900px){
+  .nav{display:flex}
+  .cards{grid-template-columns:repeat(4,1fr)}
+  .feature{grid-template-columns:1.05fr 1fr}
+  .feature .ph{min-height:340px}
+  .feature .tx{padding:40px 38px;align-self:center}
+  .saga{grid-template-columns:.8fr 1.2fr}
+  .saga .ph img{aspect-ratio:auto;min-height:520px}
+  .saga .tx{padding:36px 40px 36px 10px}
+  .hero-in{padding-bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn,.card,.social a{transition:none}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="./"><img src="img/icon.png" alt="" width="36" height="36">Mythos Absorber</a>
-    <div class="lang" role="group" aria-label="Language">
+<a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="bg">Към съдържанието</span></a>
+
+<header class="site-head">
+  <div class="wrap top">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="38" height="38">Mythos Absorber</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#news"><span data-l="en">News</span><span data-l="bg">Новини</span></a>
+      <a href="#clips"><span data-l="en">Clips</span><span data-l="bg">Клипове</span></a>
+      <a href="#story"><span data-l="en">Story</span><span data-l="bg">История</span></a>
+      <a href="#follow"><span data-l="en">Follow</span><span data-l="bg">Последвай</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Език">
       <button type="button" data-set="en" aria-pressed="true">EN</button>
       <button type="button" data-set="bg" aria-pressed="false">BG</button>
     </div>
-  </header>
+  </div>
+</header>
 
-  <div class="hero"><img src="img/hero.jpg" width="1024" height="500" alt="Mythos Absorber: beat a god, absorb its power"></div>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <picture>
+      <source type="image/webp" srcset="img/hero-olympus-960.webp 960w, img/hero-olympus.webp 1792w" sizes="100vw">
+      <img src="img/hero-olympus.webp" width="1792" height="1008" alt="" fetchpriority="high" decoding="async">
+    </picture>
+    <div class="wrap hero-in">
+      <p class="eyebrow"><span data-l="en">Mythology RPG · Android</span><span data-l="bg">Митологична RPG · Android</span></p>
+      <h1 id="hero-title">Mythos Absorber<span class="g"><span data-l="en">Beat a god. Absorb its power.</span><span data-l="bg">Победи бог. Погълни силата му.</span></span></h1>
+      <p class="lead">
+        <span data-l="en">Climb Olympus, defeat mythical creatures and gods, and take their power for yourself. Coming soon to Google Play. Free to play.</span>
+        <span data-l="bg">Изкачи Олимп, победи митични създания и богове и вземи силата им за себе си. Очаквай скоро в Google Play. Безплатна игра.</span>
+      </p>
 
-  <section class="intro">
-    <h1><span data-l="en">Beat a god. Take its power.</span><span data-l="bg">Победи бог. Вземи силата му.</span></h1>
-    <p class="lead">
-      <span data-l="en">A hardcore mythology RPG for Android. You fight the gods of Olympus on a chessboard, absorb what you defeat, and try to survive 130 levels on five lives.</span>
-      <span data-l="bg">Хардкор митологична RPG за Android. Биеш се с боговете на Олимп върху шахматна дъска, поглъщаш победените и се опитваш да минеш 130 нива с пет живота.</span>
-    </p>
-    <div class="cta">
-      <a class="btn gold" id="join" href="mailto:mythosrise.support@gmail.com?subject=Mythos%20Absorber%20closed%20test&body=My%20Gmail%20address%20for%20Google%20Play%3A%20">
-        <span data-l="en">Join the closed test</span><span data-l="bg">Влез в затворения тест</span>
-      </a>
-      <a class="btn line" href="#how"><span data-l="en">How it plays</span><span data-l="bg">Как се играе</span></a>
-      <a class="btn line" href="mythology.html"><span data-l="en">Read the myth</span><span data-l="bg">Прочети мита</span></a>
-    </div>
-    <p class="note">
-      <span data-l="en">Free. Android only for now. Send us the Gmail address you use on Google Play and we add you to the test.</span>
-      <span data-l="bg">Безплатно. Засега само за Android. Прати ни Gmail адреса, с който ползваш Google Play, и те добавяме в теста.</span>
-    </p>
-    <div class="facts">
-      <div class="fact"><b>130</b><span data-l="en">levels</span><span data-l="bg">нива</span></div>
-      <div class="fact"><b>13</b><span data-l="en">chapters</span><span data-l="bg">глави</span></div>
-      <div class="fact"><b>5</b><span data-l="en">lives per run</span><span data-l="bg">живота на поход</span></div>
-      <div class="fact"><b>8</b><span data-l="en">languages</span><span data-l="bg">езика</span></div>
+      <!-- ============================================================
+           LAUNCH COUNTDOWN — to change the date, edit ONLY the line
+           LAUNCH_TARGET below. Use ISO format with a time zone, e.g.
+           "2027-01-05T18:00:00+02:00" (18:00 Sofia time, winter).
+           ============================================================ -->
+      <div class="count" id="countdown" role="timer" aria-live="off">
+        <p class="lbl"><span data-l="en">Countdown to launch</span><span data-l="bg">Обратно броене до старта</span></p>
+        <div class="clock">
+          <div class="unit"><b id="cd-d">--</b><span><span data-l="en">Days</span><span data-l="bg">Дни</span></span></div>
+          <div class="unit"><b id="cd-h">--</b><span><span data-l="en">Hours</span><span data-l="bg">Часа</span></span></div>
+          <div class="unit"><b id="cd-m">--</b><span><span data-l="en">Minutes</span><span data-l="bg">Минути</span></span></div>
+          <div class="unit"><b id="cd-s">--</b><span><span data-l="en">Seconds</span><span data-l="bg">Секунди</span></span></div>
+        </div>
+        <p class="soon"><span data-l="en">The gates of Olympus are open. Coming soon to Google Play.</span><span data-l="bg">Портите на Олимп са отворени. Очаквай скоро в Google Play.</span></p>
+        <p class="date"><span data-l="en">Target launch on Google Play: <span id="cd-date-en">5 January 2027</span> · the date may change</span><span data-l="bg">Планиран старт в Google Play: <span id="cd-date-bg">5 януари 2027</span> · датата може да се промени</span></p>
+      </div>
+
+      <div class="cta">
+        <a class="btn gold" href="#follow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span data-l="en">Follow the launch</span><span data-l="bg">Следи старта</span></a>
+        <a class="btn line" href="#clips"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-l="en">Watch gameplay</span><span data-l="bg">Виж геймплей</span></a>
+        <a class="btn line" href="mythology.html"><span data-l="en">Read the myth</span><span data-l="bg">Прочети мита</span></a>
+      </div>
+      <p class="note"><span data-l="en">Free to play · Android · 8 languages</span><span data-l="bg">Безплатна игра · Android · 8 езика</span></p>
     </div>
   </section>
 
-  <h2 id="how"><span data-l="en">How it plays</span><span data-l="bg">Как се играе</span></h2>
-  <ol class="steps">
-    <li>
-      <span data-l="en"><b>Place your heroes.</b> Tanks in front, fragile heroes behind. The board is small, so every square matters.</span>
-      <span data-l="bg"><b>Подреди героите.</b> Танковете отпред, крехките отзад. Дъската е малка и всяко поле има значение.</span>
-    </li>
-    <li>
-      <span data-l="en"><b>Fight on Auto or by hand.</b> In Manual the battle waits for your move, like chess.</span>
-      <span data-l="bg"><b>Бий се автоматично или на ръка.</b> В ръчен режим битката изчаква твоя ход, като на шах.</span>
-    </li>
-    <li>
-      <span data-l="en"><b>Absorb the boss.</b> Beat a god or a monster and its signature spell becomes yours.</span>
-      <span data-l="bg"><b>Погълни боса.</b> Победи бог или чудовище и неговата магия става твоя.</span>
-    </li>
-  </ol>
+  <section class="sec wrap" id="news" aria-labelledby="news-title">
+    <div class="sec-head reveal">
+      <p class="kicker"><span data-l="en">News &amp; highlights</span><span data-l="bg">Новини и акценти</span></p>
+      <h2 id="news-title"><span data-l="en">What awaits on Olympus</span><span data-l="bg">Какво те очаква на Олимп</span></h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
 
-  <h2><span data-l="en">What makes it different</span><span data-l="bg">С какво е различна</span></h2>
-  <div class="grid">
-    <div class="card warn">
-      <h3><span data-l="en">It is hard on purpose</span><span data-l="bg">Трудна е нарочно</span></h3>
-      <p><span data-l="en">Five lives. Lose them all and the run starts again from level 1. Boss kills give a life back.</span><span data-l="bg">Пет живота. Загубиш ли ги, походът започва отново от ниво 1. Победен бос връща един живот.</span></p>
-    </div>
-    <div class="card">
-      <h3><span data-l="en">Every run leaves you stronger</span><span data-l="bg">Всеки поход те прави по-силен</span></h3>
-      <p><span data-l="en">The Tree of the Immortals keeps its ranks through every reset: more health, more attack, a better start.</span><span data-l="bg">Дървото на безсмъртните пази нивата си при всеки рестарт: повече здраве, повече атака, по-добър старт.</span></p>
-    </div>
-    <div class="card">
-      <h3><span data-l="en">Stolen spells</span><span data-l="bg">Откраднати магии</span></h3>
-      <p><span data-l="en">Beat Ares and his war cry is yours. Every absorbed boss adds a spell to your own bar.</span><span data-l="bg">Победи Арес и бойният му вик е твой. Всеки погълнат бос добавя магия към твоите.</span></p>
-    </div>
-    <div class="card">
-      <h3><span data-l="en">A town that grows</span><span data-l="bg">Град, който расте</span></h3>
-      <p><span data-l="en">Build the palisade, the forge and the warehouse. The town gathers gold and materials while you are away.</span><span data-l="bg">Строиш палисада, ковачница и склад. Градът събира злато и материали, докато те няма.</span></p>
-    </div>
-    <div class="card">
-      <h3><span data-l="en">Gear worth chasing</span><span data-l="bg">Екипировка, която си струва</span></h3>
-      <p><span data-l="en">Named legendary items with their own effects, from the Aegis to the Ring of Gyges.</span><span data-l="bg">Легендарни предмети с име и собствен ефект, от Егидата до Пръстена на Гигес.</span></p>
-    </div>
-    <div class="card">
-      <h3><span data-l="en">The myths, told properly</span><span data-l="bg">Митовете, разказани както трябва</span></h3>
-      <p><span data-l="en">A Chronicle of the gods you meet and short films before the big fights.</span><span data-l="bg">Хроника на боговете, които срещаш, и кратки филми преди големите битки.</span></p>
-    </div>
-  </div>
+    <div class="news">
+      <article class="feature reveal">
+        <div class="ph"><img src="img/town.webp" width="640" height="1138" loading="lazy" decoding="async" alt="The living town of Olympus seen from above, with temples, a fountain and houses"></div>
+        <div class="tx">
+          <span class="badge"><span data-l="en">Launch world · Olympus</span><span data-l="bg">Свят на старта · Олимп</span></span>
+          <h3><span data-l="en">Olympus opens first</span><span data-l="bg">Първо се отваря Олимп</span></h3>
+          <p><span data-l="en">The launch takes you to Olympus: 13 chapters and 130 levels, from the ruins of Nemea to the summit of the gods. Between battles you return to a living town that changes from day to night, with fires burning and heroes walking its streets.</span><span data-l="bg">Стартът те отвежда на Олимп: 13 глави и 130 нива, от руините на Немея до върха на боговете. Между битките се връщаш в жив град, който се сменя от ден в нощ, с горящи огньове и герои, които вървят по улиците му.</span></p>
+        </div>
+      </article>
 
-  <h2><span data-l="en">From the game</span><span data-l="bg">От играта</span></h2>
-  <div class="shots">
-    <figure><img src="img/shot1.jpg" width="540" height="1170" loading="lazy" alt="Ares towers over the hero on a chessboard before the fight"><figcaption><span data-l="en">Level 1 opens against Ares</span><span data-l="bg">Първото ниво започва срещу Арес</span></figcaption></figure>
-    <figure><img src="img/shot2.jpg" width="540" height="1170" loading="lazy" alt="Ares falls and his power is absorbed"><figcaption><span data-l="en">Absorbed power: Warcry</span><span data-l="bg">Погълната сила: Боен вик</span></figcaption></figure>
-    <figure><img src="img/shot3.jpg" width="540" height="1170" loading="lazy" alt="Victory screen with three stars and hero experience"><figcaption><span data-l="en">Three stars, five heroes level up</span><span data-l="bg">Три звезди, петима герои качват ниво</span></figcaption></figure>
-    <figure><img src="img/shot4.jpg" width="540" height="1170" loading="lazy" alt="A legendary ring drops after the fight"><figcaption><span data-l="en">A legendary drop</span><span data-l="bg">Легендарна плячка</span></figcaption></figure>
-  </div>
-  <p class="note" style="text-align:center"><span data-l="en">Screenshots from the test build. The game is still changing.</span><span data-l="bg">Снимки от тестовата версия. Играта още се променя.</span></p>
-
-  <h2><span data-l="en">Help us test it</span><span data-l="bg">Помогни ни да я тестваме</span></h2>
-  <div class="card" style="text-align:center">
-    <p class="lead" style="margin-bottom:16px">
-      <span data-l="en">We are a one-person studio from Bulgaria. Before the game opens to everyone, Google asks for a two-week closed test. Install it, open it once a day, and tell us what breaks.</span>
-      <span data-l="bg">Ние сме студио от един човек от България. Преди играта да излезе за всички, Google иска двуседмичен затворен тест. Инсталирай я, отваряй я веднъж на ден и ни кажи какво се чупи.</span>
-    </p>
-    <div class="cta">
-      <a class="btn gold" href="mailto:mythosrise.support@gmail.com?subject=Mythos%20Absorber%20closed%20test&body=My%20Gmail%20address%20for%20Google%20Play%3A%20"><span data-l="en">Send my Gmail address</span><span data-l="bg">Прати моя Gmail адрес</span></a>
-      <a class="btn line" href="mailto:mythosrise.support@gmail.com?subject=Mythos%20Absorber%20bug"><span data-l="en">Report a bug</span><span data-l="bg">Докладвай бъг</span></a>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+          <h3><span data-l="en">Absorb what you defeat</span><span data-l="bg">Погълни победеното</span></h3>
+          <p><span data-l="en">Beat a mythical creature or a god, from the Nemean Lion to Zeus himself, and its power becomes yours.</span><span data-l="bg">Победи митично създание или бог, от Немейския лъв до самия Зевс, и силата му става твоя.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.6C9.6 8.8 10 10 11 10c-.4-2.4.2-4.8 1-7z"/><path d="M5 21h14"/></svg></div>
+          <h3><span data-l="en">A living town, day and night</span><span data-l="bg">Жив град, денем и нощем</span></h3>
+          <p><span data-l="en">Build and grow your town under Olympus. The same streets look calm by day and glow with firelight by night.</span><span data-l="bg">Строй и развивай своя град под Олимп. Същите улици са спокойни денем и греят от светлината на огньовете нощем.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+          <h3><span data-l="en">Painted campaign maps</span><span data-l="bg">Рисувани карти на кампанията</span></h3>
+          <p><span data-l="en">Every chapter is a hand-painted map. Pick your level, set your formation and march.</span><span data-l="bg">Всяка глава е ръчно рисувана карта. Избери ниво, подреди формацията и тръгни на поход.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-3 1 2-5z"/></svg></div>
+          <h3><span data-l="en">130 levels, 13 chapters</span><span data-l="bg">130 нива, 13 глави</span></h3>
+          <p><span data-l="en">A long climb with more than a hundred battles, each one a myth of its own.</span><span data-l="bg">Дълго изкачване с повече от сто битки, всяка със свой собствен мит.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg></div>
+          <h3><span data-l="en">Heroes and the ULT</span><span data-l="bg">Герои и ULT</span></h3>
+          <p><span data-l="en">Gather heroes with their own spells. When a hero reaches level 8, the ultimate awakens.</span><span data-l="bg">Събери герои със собствени магии. Когато герой достигне ниво 8, ултимативната способност се пробужда.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-7-10a7 7 0 0 1 14 0c0 5.6-7 10-7 10z"/><path d="M12 8v4M12 15h.01"/></svg></div>
+          <h3><span data-l="en">The Hardcore march</span><span data-l="bg">Хардкор походът</span></h3>
+          <p><span data-l="en">You march with five lives. Lose them all and the run starts again from level 1. Defeating a boss gives a life back.</span><span data-l="bg">Тръгваш на поход с пет живота. Загубиш ли ги всичките, походът започва отново от ниво 1. Победен бос връща един живот.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/><path d="M12 14v4M8 21h8M9 18h6"/></svg></div>
+          <h3><span data-l="en">Arena of Fate</span><span data-l="bg">Арена на съдбата</span></h3>
+          <p><span data-l="en">Early access arena battles against the recorded squads of other players, with ratings and seasons. Live battles against players are planned for later.</span><span data-l="bg">Битки в арената в ранен достъп срещу записаните отряди на други играчи, с рейтинг и сезони. Битките на живо с играчи са планирани за по-късно.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+          <h3><span data-l="en">8 languages, free on Android</span><span data-l="bg">8 езика, безплатно за Android</span></h3>
+          <p><span data-l="en">Play in Bulgarian, English, Russian, Spanish, French, German, Portuguese or Chinese. Free to play on Google Play.</span><span data-l="bg">Играй на български, английски, руски, испански, френски, немски, португалски или китайски. Безплатно в Google Play.</span></p>
+        </article>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <footer>
-    <div>
+  <section class="sec wrap" id="clips" aria-labelledby="clips-title">
+    <div class="sec-head reveal">
+      <p class="kicker"><span data-l="en">Gameplay</span><span data-l="bg">Геймплей</span></p>
+      <h2 id="clips-title"><span data-l="en">Clips from the game</span><span data-l="bg">Клипове от играта</span></h2>
+      <p><span data-l="en">Real footage, recorded straight from Mythos Absorber.</span><span data-l="bg">Истински кадри, записани директно от Mythos Absorber.</span></p>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="clips">
+      <figure class="clip reveal">
+        <div class="frame"><video muted loop playsinline controls preload="none" poster="media/absorb-lion.webp" width="540" height="960" data-autoplay aria-label="Gameplay: the Nemean Lion is defeated and its power absorbed"><source src="media/absorb-lion.mp4" type="video/mp4"></video></div>
+        <figcaption><b><span data-l="en">Defeat it. Absorb it.</span><span data-l="bg">Победи го. Погълни го.</span></b><span><span data-l="en">The Nemean Lion falls</span><span data-l="bg">Немейският лъв пада</span></span></figcaption>
+      </figure>
+      <figure class="clip reveal">
+        <div class="frame"><video muted loop playsinline controls preload="none" poster="media/ult-level8.webp" width="540" height="960" data-autoplay aria-label="Gameplay: a hero uses the ultimate ability"><source src="media/ult-level8.mp4" type="video/mp4"></video></div>
+        <figcaption><b><span data-l="en">Level 8. The ULT awakens.</span><span data-l="bg">Ниво 8. ULT се пробужда.</span></b><span><span data-l="en">Bow of Artemis</span><span data-l="bg">Лъкът на Артемида</span></span></figcaption>
+      </figure>
+      <figure class="clip reveal">
+        <div class="frame"><video muted loop playsinline controls preload="none" poster="media/town-day-night.webp" width="540" height="960" data-autoplay aria-label="Gameplay: the town of Olympus by day and by night"><source src="media/town-day-night.mp4" type="video/mp4"></video></div>
+        <figcaption><b><span data-l="en">Olympus by day and by night</span><span data-l="bg">Олимп денем и нощем</span></b><span><span data-l="en">The living town</span><span data-l="bg">Живият град</span></span></figcaption>
+      </figure>
+      <figure class="clip reveal">
+        <div class="frame"><video muted loop playsinline controls preload="none" poster="media/chaos.webp" width="540" height="960" data-autoplay aria-label="Cinematic: beyond Olympus waits Chaos"><source src="media/chaos.mp4" type="video/mp4"></video></div>
+        <figcaption><b><span data-l="en">Beyond Olympus waits Chaos</span><span data-l="bg">Отвъд Олимп чака Хаосът</span></b><span><span data-l="en">The story of the game</span><span data-l="bg">Историята на играта</span></span></figcaption>
+      </figure>
+    </div>
+    <p class="clips-note"><span data-l="en">Clips play muted. Tap a clip to pause it. A new clip from the game every day on our channels.</span><span data-l="bg">Клиповете се пускат без звук. Докосни клип, за да го спреш. Нов клип от играта всеки ден в каналите ни.</span></p>
+  </section>
+
+  <section class="sec wrap" id="story" aria-labelledby="story-title">
+    <div class="sec-head reveal">
+      <p class="kicker"><span data-l="en">The story</span><span data-l="bg">Историята</span></p>
+      <h2 id="story-title"><span data-l="en">From the grave of Chaos to the final battle</span><span data-l="bg">От гроба на Хаоса до последната битка</span></h2>
+      <div class="rule" aria-hidden="true"><i></i></div>
+    </div>
+    <div class="saga reveal">
+      <div class="ph"><img src="img/chaos-gate.webp" width="640" height="1138" loading="lazy" decoding="async" alt="A dark spiral of light descending into a stone chasm"></div>
+      <div class="tx">
+        <ol>
+          <li><b><span data-l="en">The grave of Nothingness</span><span data-l="bg">Гробът на Нищото</span></b><span><span data-l="en">Before names and before light there was only Nothingness. It died, and from its grave Chaos was born.</span><span data-l="bg">Преди имената и преди светлината имаше само Нищото. То умря и от гроба му се роди Хаосът.</span></span></li>
+          <li><b><span data-l="en">Chaos corrupts gods and mortals</span><span data-l="bg">Хаосът покварява богове и смъртни</span></b><span><span data-l="en">Chaos hid in the cracks of its creation and whispered to the gods: eat more. The gods began to devour mortals, and hunger spread through the world.</span><span data-l="bg">Хаосът се скри в пукнатините на творението си и зашепна на боговете: яжте повече. Боговете започнаха да поглъщат смъртните и гладът се разля по света.</span></span></li>
+          <li><b><span data-l="en">The Absorbers climb Olympus</span><span data-l="bg">Поглъщащите изкачват Олимп</span></b><span><span data-l="en">Some mortals found that a part of a defeated divine being stayed in them. They climb Olympus and beat the gods one by one.</span><span data-l="bg">Някои смъртни открили, че част от победеното божествено същество остава в тях. Те изкачват Олимп и побеждават боговете един по един.</span></span></li>
+          <li><b><span data-l="en">The final battle with Chaos</span><span data-l="bg">Последната битка с Хаоса</span></b><span><span data-l="en">Beyond the summit waits Chaos itself, longing to gather everything back into the grave.</span><span data-l="bg">Отвъд върха чака самият Хаос, който копнее да върне всичко обратно в гроба.</span></span></li>
+        </ol>
+        <p class="quote"><span data-l="en">“Absorb more. Your hunger is my gift.”</span><span data-l="bg">„Поглъщайте още. Гладът ви е моят подарък.“</span></p>
+        <p style="margin:18px 0 0"><a class="btn line" href="mythology.html"><span data-l="en">Read the full saga</span><span data-l="bg">Прочети цялата сага</span></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" id="how" aria-labelledby="how-title">
+    <div class="sec-head reveal">
+      <p class="kicker"><span data-l="en">How it plays</span><span data-l="bg">Как се играе</span></p>
+      <h2 id="how-title"><span data-l="en">Three steps to a god's power</span><span data-l="bg">Три стъпки до силата на бог</span></h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span data-l="en"><b>Place your heroes.</b> Tanks in front, fragile heroes behind. Every square matters.</span><span data-l="bg"><b>Подреди героите.</b> Танковете отпред, крехките отзад. Всяко поле има значение.</span></li>
+      <li class="reveal"><span data-l="en"><b>Fight on Auto or by hand.</b> Cast spells, drink potions and save the ultimate for the right moment.</span><span data-l="bg"><b>Бий се автоматично или на ръка.</b> Прави магии, пий отвари и пази ултимативната способност за правилния момент.</span></li>
+      <li class="reveal"><span data-l="en"><b>Absorb the boss.</b> Beat a god or a monster and its power becomes yours.</span><span data-l="bg"><b>Погълни боса.</b> Победи бог или чудовище и силата му става твоя.</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="follow" aria-labelledby="follow-title">
+    <div class="follow reveal">
+      <p class="kicker"><span data-l="en">Community</span><span data-l="bg">Общност</span></p>
+      <h2 id="follow-title"><span data-l="en">Follow the game</span><span data-l="bg">Последвай играта</span></h2>
+      <p style="margin:0;color:var(--muted)"><span data-l="en">Be the first to know when Mythos Absorber launches.</span><span data-l="bg">Научи пръв кога излиза Mythos Absorber.</span></p>
+      <div class="social">
+        <a href="https://www.youtube.com/@MythosAbsorber" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.3V8.7l6 3.3z"/></svg><span><b>YouTube</b><small>@MythosAbsorber</small></span></a>
+        <a href="https://www.tiktok.com/@mythosabsorber" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.3 2.2 1.6 3.8 3.9 4v3.1a7 7 0 0 1-3.8-1.2v6.6a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.2a2.7 2.7 0 1 0 1.9 2.6V3z"/></svg><span><b>TikTok</b><small>@mythosabsorber</small></span></a>
+        <a href="https://www.instagram.com/mythosabsorber.game/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg><span><b>Instagram</b><small>@mythosabsorber.game</small></span></a>
+        <a href="https://www.facebook.com/profile.php?id=61597136543527" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg><span><b>Facebook</b><small>Mythos Absorber</small></span></a>
+        <a href="https://discord.gg/sPuCFnCMfg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.5 5.3A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0l-.5-1a17 17 0 0 0-4.1 1.3A17.6 17.6 0 0 0 1.5 17a17 17 0 0 0 5.1 2.6l1-1.6a10.8 10.8 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3a10.8 10.8 0 0 1-1.7.8l1 1.6a17 17 0 0 0 5.1-2.6 17.5 17.5 0 0 0-3-11.7zM8.6 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg><span><b>Discord</b><small><span data-l="en">Mythos Absorber server</span><span data-l="bg">Сървърът на Mythos Absorber</span></small></span></a>
+        <a href="https://x.com/JShuev" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg><span><b>X</b><small>@JShuev</small></span></a>
+      </div>
+      <p class="note"><span data-l="en">Questions and bug reports: <a href="mailto:mythosrise.support@gmail.com">mythosrise.support@gmail.com</a> or Discord.</span><span data-l="bg">Въпроси и доклади за бъгове: <a href="mailto:mythosrise.support@gmail.com">mythosrise.support@gmail.com</a> или Discord.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="flinks">
       <a href="mythology.html"><span data-l="en">The myth</span><span data-l="bg">Митът</span></a>
+      <a href="#news"><span data-l="en">News</span><span data-l="bg">Новини</span></a>
+      <a href="#clips"><span data-l="en">Clips</span><span data-l="bg">Клипове</span></a>
+      <a href="mailto:mythosrise.support@gmail.com"><span data-l="en">Support</span><span data-l="bg">Поддръжка</span>: mythosrise.support@gmail.com</a>
+    </div>
+    <div class="legal">
       <a href="privacy.html"><span data-l="en">Privacy Policy</span><span data-l="bg">Поверителност</span></a>
       <a href="terms.html"><span data-l="en">Terms of use</span><span data-l="bg">Условия</span></a>
       <a href="delete-account.html"><span data-l="en">Delete account</span><span data-l="bg">Изтриване на профил</span></a>
-      <a href="mailto:mythosrise.support@gmail.com">mythosrise.support@gmail.com</a>
     </div>
-    <div style="margin-top:8px">© 2026 Mythos Absorber Studio</div>
-  </footer>
-</div>
+    <div class="copy">© 2026 Mythos Absorber Studio</div>
+  </div>
+</footer>
+
 <script>
+/* ===== LAUNCH COUNTDOWN TARGET — change only this line ===== */
+var LAUNCH_TARGET = "2027-01-05T18:00:00+02:00";
+/* ========================================================== */
 (function(){
   var btns=document.querySelectorAll('.lang button');
   function set(l){document.documentElement.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});try{localStorage.setItem('ma-lang',l);}catch(e){}}
   var l='en';try{l=localStorage.getItem('ma-lang')||((navigator.language||'').toLowerCase().indexOf('bg')===0?'bg':'en');}catch(e){}
   set(l==='bg'?'bg':'en');
   btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.set);});});
+
+  // Countdown
+  var box=document.getElementById('countdown');
+  var target=new Date(LAUNCH_TARGET).getTime();
+  var ids={d:document.getElementById('cd-d'),h:document.getElementById('cd-h'),m:document.getElementById('cd-m'),s:document.getElementById('cd-s')};
+  function pad(n){return (n<10?'0':'')+n;}
+  function showDate(){
+    if(isNaN(target))return;
+    var d=new Date(target);
+    try{
+      document.getElementById('cd-date-en').textContent=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Sofia'}).format(d);
+      document.getElementById('cd-date-bg').textContent=new Intl.DateTimeFormat('bg-BG',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Sofia'}).format(d).replace(/\s*г\.$/,'');
+    }catch(e){}
+  }
+  function tick(){
+    var left=target-Date.now();
+    if(isNaN(target)){box.style.display='none';return;}
+    if(left<=0){box.classList.add('live');return;}
+    var s=Math.floor(left/1000);
+    ids.d.textContent=String(Math.floor(s/86400));
+    ids.h.textContent=pad(Math.floor(s%86400/3600));
+    ids.m.textContent=pad(Math.floor(s%3600/60));
+    ids.s.textContent=pad(s%60);
+  }
+  showDate();tick();setInterval(tick,1000);
+
+  // Reveal on scroll
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=document.querySelectorAll('.reveal');
+  if(!reduce&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){io.observe(el);});
+  }else{items.forEach(function(el){el.classList.add('in');});}
+
+  // Muted autoplay only while a clip is on screen (saves data), never with reduced motion
+  var vids=document.querySelectorAll('video[data-autoplay]');
+  if(!reduce&&'IntersectionObserver' in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.dataset.userPaused){var p=v.play();if(p&&p.catch)p.catch(function(){});}}else{v.pause();}});},{threshold:0.35});
+    vids.forEach(function(v){v.muted=true;vo.observe(v);v.addEventListener('click',function(){if(!v.paused)v.dataset.userPaused='1';});});
+  }
 })();
 </script>
 </body>

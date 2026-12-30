@@ -211,10 +211,30 @@ h2{font:700 clamp(26px,4vw,40px)/1.15 var(--display);letter-spacing:.04em;color:
 .card.story h3{color:#f0b9a8}
 .card.story .ic{color:#f0b9a8;border-color:rgba(200,80,90,.45);background:radial-gradient(circle at 30% 25%,rgba(190,60,80,.28),rgba(120,30,50,.08))}
 
+/* what the newest version brought */
+.fresh{padding:18px 20px 20px;border:1px solid var(--gold3);border-radius:18px;background:linear-gradient(180deg,rgba(201,162,82,.13),rgba(201,162,82,.04))}
+.fresh-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between;margin:0 0 10px}
+.fresh-h b{font:700 clamp(19px,2.4vw,24px)/1.25 var(--display);color:var(--gold);letter-spacing:.02em}
+.fresh-h>span{font-size:14px;color:var(--muted)}
+.fresh ul{margin:0;padding:0;list-style:none;display:grid;gap:8px 28px}
+.fresh li{position:relative;padding-left:24px;color:#efe6d2;font-size:15.5px;line-height:1.5}
+.fresh li::before{content:"";position:absolute;left:4px;top:.58em;width:8px;height:8px;transform:rotate(45deg);background:var(--gold2);box-shadow:0 0 8px rgba(241,207,126,.6)}
+
+/* more to do: a small card per feature */
+.plenty{margin-top:26px}
+.sub{margin:0 0 18px;text-align:center;font:700 clamp(20px,2.6vw,28px)/1.25 var(--display);letter-spacing:.03em;color:var(--gold);text-wrap:balance}
+.minis{display:grid;gap:10px}
+.mini{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;align-items:start;padding:15px 16px 16px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,var(--panel2),var(--panel))}
+.mini .ic{grid-row:1/3;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:var(--gold);background:radial-gradient(circle at 30% 25%,rgba(241,207,126,.22),rgba(201,162,82,.06));border:1px solid var(--line2)}
+.mini .ic svg{width:22px;height:22px}
+.mini h4{margin:1px 0 3px;font:700 17px/1.3 var(--serif);color:var(--gold);letter-spacing:.02em}
+.mini p{margin:0;color:#e3d9c3;font-size:15px;line-height:1.5}
+
 /* clips: clean players, no browser controls */
-.clips{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.clip{margin:0}
-.clip .frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 14px 40px rgba(0,0,0,.45);aspect-ratio:9/16;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.clips{display:grid;grid-auto-flow:column;grid-auto-columns:min(66vw,270px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 16px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;-webkit-overflow-scrolling:touch}
+.clip{margin:0;scroll-snap-align:center}
+.fbox{position:relative}
+.clip .frame{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:0 14px 40px rgba(0,0,0,.45);aspect-ratio:540/1168;cursor:pointer;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
 .clip .frame:hover{transform:translateY(-3px);border-color:var(--gold2);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 30px rgba(241,207,126,.18)}
 .clip video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 .clip .frame::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55));pointer-events:none}
@@ -226,7 +246,8 @@ h2{font:700 clamp(26px,4vw,40px)/1.15 var(--display);letter-spacing:.04em;color:
 .clip .hint{left:10px;top:10px}
 .clip figcaption{padding:10px 4px 0;text-align:center}
 .clip figcaption b{display:block;font:700 16px/1.3 var(--serif);color:var(--gold)}
-.clip figcaption span{display:block;font-size:13.5px;color:var(--muted)}
+.clip figcaption span{display:block;font-size:14px;color:var(--muted)}
+.clip figcaption b span{font:inherit;color:inherit}
 .clips-note{text-align:center;margin:22px 0 0;color:var(--muted);font-size:14px}
 
 /* story: the path lights up as you read down */
@@ -309,12 +330,16 @@ html[lang="bg"] h1 span.g{letter-spacing:.1em}
   .cards{grid-template-columns:repeat(2,1fr)}
   .social{grid-template-columns:repeat(3,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
-  .clips{grid-template-columns:repeat(4,1fr);gap:18px}
+  .clips{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:18px}
+  .clips+.swipe{display:none}
+  .minis{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .fresh ul{grid-template-columns:repeat(2,minmax(0,1fr))}
   .absorb canvas{aspect-ratio:16/11}
 }
 @media (min-width:900px){
   .nav{display:flex}
   .cards{grid-template-columns:repeat(4,1fr)}
+  .cards.six{grid-template-columns:repeat(3,1fr)}
   .feature{grid-template-columns:1.05fr 1fr}
   .feature .ph{aspect-ratio:auto;min-height:440px}
   .feature .tx{padding:40px 38px;align-self:center}
@@ -340,7 +365,7 @@ html[lang="bg"] h1 span.g{letter-spacing:.1em}
 /* screens gallery */
 .shots{display:grid;grid-auto-flow:column;grid-auto-columns:min(64vw,250px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:6px 20px 16px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;-webkit-overflow-scrolling:touch}
 .shots figure{margin:0;scroll-snap-align:center}
-.shots img{display:block;width:100%;height:auto;aspect-ratio:540/1170;object-fit:cover;border-radius:18px;border:1px solid var(--line2);background:var(--panel);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:540/1168;object-fit:cover;border-radius:18px;border:1px solid var(--line2);background:var(--panel);box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .shots figcaption{padding:12px 4px 0;text-align:center;font-size:14.5px;color:var(--muted)}
 .shots figcaption b{display:block;margin-bottom:3px;font:700 15px/1.3 var(--serif);letter-spacing:.03em;color:var(--fg)}
 .swipe{margin:6px 0 0;text-align:center;font-size:13.5px;color:var(--muted)}
@@ -487,42 +512,51 @@ html[lang="bg"] h1 span.g{letter-spacing:.1em}
     </div>
 
     <div class="news">
+      <div class="fresh reveal">
+        <p class="fresh-h"><b><span data-l="en">New in version 06</span><span data-l="bg">Ново във версия 06</span></b><span><span data-l="en">29 December 2026</span><span data-l="bg">29 декември 2026</span></span></p>
+        <ul>
+          <li><span data-l="en">Absorbed gods and titans now fight with spells of their own.</span><span data-l="bg">Погълнатите богове и титани вече се бият със собствените си магии.</span></li>
+          <li><span data-l="en">Tyrant of the Server: the first coronation is on Monday, 4 January.</span><span data-l="bg">Тиран на сървъра: първото коронясване е в понеделник, 4 януари.</span></li>
+          <li><span data-l="en">New pictures of the heroes, the items and the town.</span><span data-l="bg">Нови картини на героите, предметите и града.</span></li>
+          <li><span data-l="en">Your allies in one row, sorted by power or by kind.</span><span data-l="bg">Съюзниците ти в един ред, подредени по сила или по вид.</span></li>
+        </ul>
+      </div>
       <article class="feature reveal">
-        <div class="ph"><img src="img/town.webp" width="640" height="1138" loading="lazy" decoding="async" alt="The living town of Olympus seen from above, with temples, a fountain and houses"></div>
+        <div class="ph"><img src="img/town-evening.webp" width="1280" height="1120" loading="lazy" decoding="async" alt="The town of Olympus in the evening: a castle, the golden Tree of the Immortals and the fountain of Chaos" data-alt-bg="Градът под Олимп вечер: замък, златното Дърво на безсмъртните и фонтанът на Хаоса"></div>
         <div class="tx">
-          <span class="badge"><span data-l="en">Launch world · Olympus</span><span data-l="bg">Свят на старта · Олимп</span></span>
-          <h3><span data-l="en">Olympus opens first</span><span data-l="bg">Първо се отваря Олимп</span></h3>
-          <p><span data-l="en">The launch takes you to Olympus: 13 chapters and 130 levels, from the ruins of Nemea to the summit of the gods. Between battles you return to a living town that changes from day to night, with fires burning and heroes walking its streets.</span><span data-l="bg">Стартът те отвежда на Олимп: 13 глави и 130 нива, от руините на Немея до върха на боговете. Между битките се връщаш в жив град, който се сменя от ден в нощ, с горящи огньове и герои, които вървят по улиците му.</span></p>
+          <span class="badge"><span data-l="en">First world · Olympus</span><span data-l="bg">Първи свят · Олимп</span></span>
+          <h3><span data-l="en">Olympus is waiting</span><span data-l="bg">Олимп те чака</span></h3>
+          <p><span data-l="en">13 chapters and 130 levels, from the ruins of Nemea to the summit of the gods. Between battles you return to a living town, where torches burn, animals roam and heroes walk the streets.</span><span data-l="bg">13 глави и 130 нива, от руините на Немея до върха на боговете. Между битките се връщаш в жив град, в който горят факли, а по улиците му вървят герои и животни.</span></p>
         </div>
       </article>
 
-      <div class="cards">
+      <div class="cards six">
         <article class="card reveal">
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
           <h3><span data-l="en">Absorb what you defeat</span><span data-l="bg">Погълни победеното</span></h3>
           <p><span data-l="en">Beat a mythical creature or a god, from the Nemean Lion to Zeus himself, and its power becomes yours.</span><span data-l="bg">Победи митично създание или бог, от Немейския лъв до самия Зевс, и силата му става твоя.</span></p>
         </article>
         <article class="card reveal">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.6C9.6 8.8 10 10 11 10c-.4-2.4.2-4.8 1-7z"/><path d="M5 21h14"/></svg></div>
-          <h3><span data-l="en">A living town, day and night</span><span data-l="bg">Жив град, денем и нощем</span></h3>
-          <p><span data-l="en">Build and grow your town under Olympus. The same streets look calm by day and glow with firelight by night.</span><span data-l="bg">Строй и развивай своя град под Олимп. Същите улици са спокойни денем и греят от светлината на огньовете нощем.</span></p>
-        </article>
-        <article class="card reveal">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div>
-          <h3><span data-l="en">A map for every chapter</span><span data-l="bg">Карта за всяка глава</span></h3>
-          <p><span data-l="en">Each of the 13 chapters has a map of its own. Pick your level, set your formation and march.</span><span data-l="bg">Всяка от 13-те глави има своя карта. Избери ниво, подреди формацията и тръгни на поход.</span></p>
-        </article>
-        <article class="card reveal">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m14.5 9.5-2 5-3 1 2-5z"/></svg></div>
-          <h3><span data-l="en">130 levels, 13 chapters</span><span data-l="bg">130 нива, 13 глави</span></h3>
-          <p><span data-l="en">A long climb with more than a hundred battles, each one a myth of its own.</span><span data-l="bg">Дълго изкачване с повече от сто битки, всяка със свой собствен мит.</span></p>
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M18 7v6M15 10h6"/></svg></div>
+          <h3><span data-l="en">The gods join your side</span><span data-l="bg">Боговете минават на твоя страна</span></h3>
+          <p><span data-l="en">Absorbed gods and titans enter your team and fight with spells of their own. Collect an enemy's soul in the Album of Souls and he becomes your helper too.</span><span data-l="bg">Погълнатите богове и титани влизат в отбора ти и се бият със собствените си магии. Събереш ли душата на враг в Албума на душите, и той става твой помощник.</span></p>
         </article>
         <article class="card reveal">
           <button class="hint" type="button" data-hint="ult" aria-expanded="false"><span aria-hidden="true">✦</span><span class="sr"><span data-l="en">About the ULT</span><span data-l="bg">За ULT</span></span></button>
           <div class="tip" role="tooltip" data-tip="ult"><b>ULT</b><span data-l="en">Level 8 is the turning point: from then on the hero can unleash the ultimate, a big move with its own cinematic. Save it for the moment that matters.</span><span data-l="bg">Ниво 8 е повратната точка: оттам нататък героят може да отприщи ултимативната способност, голям удар със собствена кинематография. Пази я за момента, в който е нужна.</span></div>
           <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="5"/></svg></div>
-          <h3><span data-l="en">Heroes and the ULT</span><span data-l="bg">Герои и ULT</span></h3>
-          <p><span data-l="en">Gather heroes with their own spells. When a hero reaches level 8, the ultimate awakens.</span><span data-l="bg">Събери герои със собствени магии. Когато герой достигне ниво 8, ултимативната способност се пробужда.</span></p>
+          <h3><span data-l="en">13 heroes and the ULT</span><span data-l="bg">13 герои и ULT</span></h3>
+          <p><span data-l="en">Each hero has spells of his own. When a hero reaches level 8, the ultimate awakens.</span><span data-l="bg">Всеки герой има свои магии. Когато стигне ниво 8, се пробужда ултимативната му способност.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></div>
+          <h3><span data-l="en">13 chapters, 13 gods</span><span data-l="bg">13 глави, 13 богове</span></h3>
+          <p><span data-l="en">130 levels from Ares to Zeus. Every chapter has a map and enemies of its own, and a god waits at its end.</span><span data-l="bg">130 нива от Арес до Зевс. Всяка глава има своя карта и свои врагове, а в края ѝ чака бог.</span></p>
+        </article>
+        <article class="card reveal">
+          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-1.5.6-2.6 1.4-3.6C9.6 8.8 10 10 11 10c-.4-2.4.2-4.8 1-7z"/><path d="M5 21h14"/></svg></div>
+          <h3><span data-l="en">A living town</span><span data-l="bg">Жив град</span></h3>
+          <p><span data-l="en">Build and grow your town under Olympus. Its light follows your own clock: morning, day, golden evening and a torchlit night.</span><span data-l="bg">Строй и развивай своя град под Олимп. Светлината му следва твоя часовник: утро, ден, златна вечер и нощ с факли.</span></p>
         </article>
         <article class="card reveal">
           <button class="hint" type="button" data-hint="hardcore" aria-expanded="false"><span aria-hidden="true">✦</span><span class="sr"><span data-l="en">About the Hardcore march</span><span data-l="bg">За Хардкор похода</span></span></button>
@@ -531,16 +565,52 @@ html[lang="bg"] h1 span.g{letter-spacing:.1em}
           <h3><span data-l="en">The Hardcore march</span><span data-l="bg">Хардкор походът</span></h3>
           <p><span data-l="en">You march with five lives. Lose them all and the run starts again from level 1. Defeating a boss gives a life back.</span><span data-l="bg">Тръгваш на поход с пет живота. Загубиш ли ги всичките, походът започва отново от ниво 1. Победен бос връща един живот.</span></p>
         </article>
-        <article class="card reveal">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/><path d="M12 14v4M8 21h8M9 18h6"/></svg></div>
-          <h3><span data-l="en">Arena of Fate</span><span data-l="bg">Арена на съдбата</span></h3>
-          <p><span data-l="en">Early access arena battles against the recorded squads of other players, with ratings and seasons. Live battles against players are planned for later.</span><span data-l="bg">Битки в арената в ранен достъп срещу записаните отряди на други играчи, с рейтинг и сезони. Битките на живо с играчи са планирани за по-късно.</span></p>
-        </article>
-        <article class="card reveal">
-          <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
-          <h3><span data-l="en">8 languages, free on Android</span><span data-l="bg">8 езика, безплатно за Android</span></h3>
-          <p><span data-l="en">Play in Bulgarian, English, Russian, Spanish, French, German, Portuguese or Chinese. Free to play on Google Play.</span><span data-l="bg">Играй на български, английски, руски, испански, френски, немски, португалски или китайски. Безплатно в Google Play.</span></p>
-        </article>
+      </div>
+
+      <div class="plenty">
+        <h3 class="sub reveal"><span data-l="en">Plenty more to do on Olympus</span><span data-l="bg">Още много за правене на Олимп</span></h3>
+        <div class="minis">
+          <article class="mini reveal">
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></div>
+            <h4><span data-l="en">Tyrant of the Server</span><span data-l="bg">Тиран на сървъра</span></h4>
+            <p><span data-l="en">Once a week the strongest player in the region's ranked battles takes the throne. Every day, in the Tyrant's Hour, the others can bring him down.</span><span data-l="bg">Веднъж седмично най-силният в ранговите битки на региона сяда на трона. Всеки ден, в Часа на Тирана, останалите могат да го свалят.</span></p>
+          </article>
+          <article class="mini reveal">
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/><path d="M12 14v4M8 21h8M9 18h6"/></svg></div>
+            <h4><span data-l="en">Arena of Fate</span><span data-l="bg">Арена на съдбата</span></h4>
+            <p><span data-l="en">Early access arena battles against the recorded squads of other players, with ratings and seasons. Live battles are planned for later.</span><span data-l="bg">Битки в арената в ранен достъп срещу записаните отряди на други играчи, с рейтинг и сезони. Битките на живо са планирани за по-късно.</span></p>
+          </article>
+          <article class="mini reveal">
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 3 20h18z"/><path d="M12 4l3.6 16M7.5 12h8.8"/></svg></div>
+            <h4><span data-l="en">Pyramid of Fate</span><span data-l="bg">Пирамидата на съдбата</span></h4>
+            <p><span data-l="en">A one-on-one card duel with your heroes and gods. Rock, paper, scissors decides who starts. No rival around? Train against a bot.</span><span data-l="bg">Картов дуел един срещу един с твоите герои и богове. Камък, ножица, хартия решава кой започва. Няма съперник? Тренирай с бот.</span></p>
+          </article>
+          <article class="mini reveal">
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8.5a3.5 3.5 0 1 0 0 7c3.4 0 6.6-7 10-7a3.5 3.5 0 1 1 0 7c-3.4 0-6.6-7-10-7z"/></svg></div>
+            <h4><span data-l="en">Endless Waves</span><span data-l="bg">Безкрайни вълни</span></h4>
+            <p><span data-l="en">Floor after floor with no top, each harder than the last. A loss here costs no life, and every new floor brings a reward.</span><span data-l="bg">Етаж след етаж без връх, всеки по-труден от предишния. Загубата тук не струва живот, а всеки нов етаж носи награда.</span></p>
+          </article>
+          <article class="mini reveal">
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 13 11"/><path d="m11 5 3-2 7 7-2 3z"/><path d="m11 5 8 8"/></svg></div>
+            <h4><span data-l="en">The Forge</span><span data-l="bg">Ковачницата</span></h4>
+            <p><span data-l="en">Sharpen your weapons and armour. Up to +5 an upgrade is safe. Above that you risk materials, but the item never breaks.</span><span data-l="bg">Заточи оръжията и броните си. До +5 подобрението е сигурно. Нагоре рискуваш материали, но предметът никога не се чупи.</span></p>
+          </article>
+          <article class="mini reveal">
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7 2.5 13h5zM19 7l-2.5 6h5z"/></svg></div>
+            <h4><span data-l="en">Agora of Hermes</span><span data-l="bg">Агората на Хермес</span></h4>
+            <p><span data-l="en">A market between players: gear and materials for gold. Gems and paid items cannot be sold there.</span><span data-l="bg">Пазар между играчи: екипировка и материали за злато. Кристали и платени предмети там не се продават.</span></p>
+          </article>
+          <article class="mini reveal">
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+            <h4><span data-l="en">Clans</span><span data-l="bg">Кланове</span></h4>
+            <p><span data-l="en">Found a clan or join one, up to 30 players. Raise your shared hall and its power helps every member in battle.</span><span data-l="bg">Създай клан или влез в клан до 30 души. Вдигайте общата зала и силата ѝ помага на всички в битките.</span></p>
+          </article>
+          <article class="mini reveal">
+            <div class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 21H19v-3"/></svg></div>
+            <h4><span data-l="en">The Chronicle</span><span data-l="bg">Хрониката</span></h4>
+            <p><span data-l="en">Books about the myths behind the gods and a question of the day. Answer right and win gold.</span><span data-l="bg">Книги за митовете зад боговете и въпрос на деня. Отговориш ли вярно, печелиш злато.</span></p>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -552,27 +622,38 @@ html[lang="bg"] h1 span.g{letter-spacing:.1em}
       <p><span data-l="en">Real footage, recorded straight from Mythos Absorber.</span><span data-l="bg">Истински кадри, записани директно от Mythos Absorber.</span></p>
       <div class="rule" aria-hidden="true"><i></i></div>
     </div>
-    <div class="clips">
+    <div class="clips" tabindex="0" role="group" aria-label="Clips from the game">
       <figure class="clip reveal">
-        <div class="frame"><video muted loop playsinline preload="none" poster="media/absorb-lion.webp" width="540" height="960" data-autoplay aria-label="Gameplay: the Nemean Lion is defeated and its power absorbed"><source src="media/absorb-lion.mp4" type="video/mp4"></video>
+        <div class="fbox">
+          <div class="frame" data-l="en"><video muted loop playsinline preload="none" data-poster="media/absorb-en.webp" width="540" height="1168" data-autoplay aria-label="Gameplay: the Nemean Lion falls and its power is absorbed"><source src="media/absorb-en.mp4" type="video/mp4"></video></div>
+          <div class="frame" data-l="bg"><video muted loop playsinline preload="none" data-poster="media/absorb-bg.webp" width="540" height="1168" data-autoplay aria-label="Геймплей: Немейският лъв пада и силата му е погълната"><source src="media/absorb-bg.mp4" type="video/mp4"></video></div>
           <button class="hint" type="button" data-hint="clips" aria-expanded="false"><span aria-hidden="true">✦</span><span class="sr"><span data-l="en">How the clips work</span><span data-l="bg">Как работят клиповете</span></span></button>
           <div class="tip" role="tooltip" data-tip="clips"><b><span data-l="en">Real gameplay</span><span data-l="bg">Истинска игра</span></b><span data-l="en">Each clip plays on its own while you look at it. Tap a clip to pause it, tap again to play.</span><span data-l="bg">Всеки клип тръгва сам, докато го гледаш. Докосни клип, за да го спреш, и пак, за да продължи.</span></div>
         </div>
         <figcaption><b><span data-l="en">Defeat it. Absorb it.</span><span data-l="bg">Победи го. Погълни го.</span></b><span><span data-l="en">The Nemean Lion falls</span><span data-l="bg">Немейският лъв пада</span></span></figcaption>
       </figure>
       <figure class="clip reveal">
-        <div class="frame"><video muted loop playsinline preload="none" poster="media/ult-level8.webp" width="540" height="960" data-autoplay aria-label="Gameplay: a hero uses the ultimate ability"><source src="media/ult-level8.mp4" type="video/mp4"></video></div>
-        <figcaption><b><span data-l="en">Level 8. The ULT awakens.</span><span data-l="bg">Ниво 8. ULT се пробужда.</span></b><span><span data-l="en">Bow of Artemis</span><span data-l="bg">Лъкът на Артемида</span></span></figcaption>
+        <div class="fbox">
+          <div class="frame" data-l="en"><video muted loop playsinline preload="none" data-poster="media/ults-en.webp" width="540" height="1168" data-autoplay aria-label="Gameplay: three heroes use their ultimates one after another"><source src="media/ults-en.mp4" type="video/mp4"></video></div>
+          <div class="frame" data-l="bg"><video muted loop playsinline preload="none" data-poster="media/ults-bg.webp" width="540" height="1168" data-autoplay aria-label="Геймплей: трима герои използват ултимативните си способности един след друг"><source src="media/ults-bg.mp4" type="video/mp4"></video></div>
+        </div>
+        <figcaption><b><span data-l="en">Every hero has an ULT.</span><span data-l="bg">Всеки герой има свой ULT.</span></b><span><span data-l="en">Archer, Biks and Hundala</span><span data-l="bg">Стрелец, Бикс и Хъндала</span></span></figcaption>
       </figure>
       <figure class="clip reveal">
-        <div class="frame"><video muted loop playsinline preload="none" poster="media/town-day-night.webp" width="540" height="960" data-autoplay aria-label="Gameplay: the town of Olympus by day and by night"><source src="media/town-day-night.mp4" type="video/mp4"></video></div>
-        <figcaption><b><span data-l="en">Olympus by day and by night</span><span data-l="bg">Олимп денем и нощем</span></b><span><span data-l="en">The living town</span><span data-l="bg">Живият град</span></span></figcaption>
+        <div class="fbox">
+          <div class="frame" data-l="en"><video muted loop playsinline preload="none" data-poster="media/gods-en.webp" width="540" height="1168" data-autoplay aria-label="Gameplay: four absorbed gods cast their own spells for the player"><source src="media/gods-en.mp4" type="video/mp4"></video></div>
+          <div class="frame" data-l="bg"><video muted loop playsinline preload="none" data-poster="media/gods-bg.webp" width="540" height="1168" data-autoplay aria-label="Геймплей: четирима погълнати богове правят своите магии за играча"><source src="media/gods-bg.mp4" type="video/mp4"></video></div>
+        </div>
+        <figcaption><b><span data-l="en">The gods fight for you.</span><span data-l="bg">Боговете се бият за теб.</span></b><span><span data-l="en">Poseidon, Apollo, Athena and Cronus</span><span data-l="bg">Посейдон, Аполон, Атина и Кронос</span></span></figcaption>
       </figure>
       <figure class="clip reveal">
-        <div class="frame"><video muted loop playsinline preload="none" poster="media/chaos.webp" width="540" height="960" data-autoplay aria-label="Cinematic: beyond Olympus waits Chaos"><source src="media/chaos.mp4" type="video/mp4"></video></div>
-        <figcaption><b><span data-l="en">Beyond Olympus waits Chaos</span><span data-l="bg">Отвъд Олимп чака Хаосът</span></b><span><span data-l="en">The story of the game</span><span data-l="bg">Историята на играта</span></span></figcaption>
+        <div class="fbox">
+          <div class="frame"><video muted loop playsinline preload="none" data-poster="media/town.webp" width="540" height="1168" data-autoplay aria-label="Gameplay: the town of Olympus from morning to night"><source src="media/town.mp4" type="video/mp4"></video></div>
+        </div>
+        <figcaption><b><span data-l="en">Olympus from dawn to night</span><span data-l="bg">Олимп от зори до нощ</span></b><span><span data-l="en">The living town</span><span data-l="bg">Живият град</span></span></figcaption>
       </figure>
     </div>
+    <p class="swipe" aria-hidden="true"><span data-l="en">Swipe to see more</span><span data-l="bg">Плъзни, за да видиш още</span></p>
     <p class="clips-note"><span data-l="en">Silent clips that play while they are on screen. A new clip from the game every day on our channels.</span><span data-l="bg">Безшумни клипове, които вървят, докато са на екрана. Нов клип от играта всеки ден в каналите ни.</span></p>
   </section>
 
@@ -580,14 +661,18 @@ html[lang="bg"] h1 span.g{letter-spacing:.1em}
   <div class="sec-head reveal">
    <p class="kicker"><span data-l="en">Screens</span><span data-l="bg">Екрани</span></p>
    <h2 id="screens-title"><span data-l="en">Straight from the game</span><span data-l="bg">Направо от играта</span></h2>
-   <p><span data-l="en">Real screens from the game: the battle, the absorb, the victory and the loot.</span><span data-l="bg">Истински екрани от играта: битката, поглъщането, победата и плячката.</span></p>
+   <p><span data-l="en">Real screens from the game: the battles, the team, the town and the duels.</span><span data-l="bg">Истински екрани от играта: битките, отборът, градът и дуелите.</span></p>
    <div class="rule" aria-hidden="true"><i></i></div>
   </div>
   <div class="shots" tabindex="0" role="group" aria-label="Screens from the game">
-   <figure class="reveal"><img src="img/shot1.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="Battle screen: the player places a hero on the board before the fight with Ares" data-alt-bg="Екран на битка: играчът подрежда герой на дъската преди боя с Арес"><figcaption><b><span data-l="en">Place your heroes</span><span data-l="bg">Подреди героите</span></b><span data-l="en">Tanks in front, the fragile ones behind.</span><span data-l="bg">Танковете отпред, крехките отзад.</span></figcaption></figure>
-   <figure class="reveal"><img src="img/shot2.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="Ares falls and the words Absorbed power: Ares appear" data-alt-bg="Арес пада и се появява надписът за погълната сила"><figcaption><b><span data-l="en">Absorb the god</span><span data-l="bg">Погълни бога</span></b><span data-l="en">Beat Ares and his power is yours.</span><span data-l="bg">Победи Арес и силата му е твоя.</span></figcaption></figure>
-   <figure class="reveal"><img src="img/shot3.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="Victory screen with three stars and hero experience" data-alt-bg="Екран за победа с три звезди и опит за героите"><figcaption><b><span data-l="en">Three-star victory</span><span data-l="bg">Победа с три звезди</span></b><span data-l="en">Stars, experience and loot after every win.</span><span data-l="bg">Звезди, опит и плячка след всяка победа.</span></figcaption></figure>
-   <figure class="reveal"><img src="img/shot4.jpg" width="540" height="1170" loading="lazy" decoding="async" alt="A legendary ring drops after the battle" data-alt-bg="Легендарен пръстен пада след битката"><figcaption><b><span data-l="en">Legendary loot</span><span data-l="bg">Легендарна плячка</span></b><span data-l="en">Rare items with their own effects.</span><span data-l="bg">Редки предмети със собствени ефекти.</span></figcaption></figure>
+   <figure class="reveal"><img data-l="en" src="img/screen-zeus-en.webp" width="540" height="1168" loading="lazy" decoding="async" alt="A battle at the summit: Zeus and the hundred-handed giant stand against the player's heroes and gods"><img data-l="bg" src="img/screen-zeus-bg.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Битка на върха: Зевс и сторъкият великан срещу героите и боговете на играча"><figcaption><b><span data-l="en">Zeus waits at the summit</span><span data-l="bg">Зевс чака на върха</span></b><span data-l="en">The last of the 13 gods.</span><span data-l="bg">Последният от 13-те богове.</span></figcaption></figure>
+   <figure class="reveal"><img data-l="en" src="img/screen-absorb-en.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Poseidon falls and the words Absorbed power: Poseidon appear"><img data-l="bg" src="img/screen-absorb-bg.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Посейдон пада и се появява надписът „Погълната сила: Посейдон“"><figcaption><b><span data-l="en">Absorb the god</span><span data-l="bg">Погълни бога</span></b><span data-l="en">Beat Poseidon and his power is yours.</span><span data-l="bg">Победи Посейдон и силата му е твоя.</span></figcaption></figure>
+   <figure class="reveal"><img data-l="en" src="img/screen-team-en.webp" width="540" height="1168" loading="lazy" decoding="async" alt="The team screen with heroes and absorbed gods"><img data-l="bg" src="img/screen-team-bg.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Екранът на отбора с герои и погълнати богове"><figcaption><b><span data-l="en">A team of gods</span><span data-l="bg">Отбор от богове</span></b><span data-l="en">Put the ones you beat beside your heroes.</span><span data-l="bg">Сложи победените до героите си.</span></figcaption></figure>
+   <figure class="reveal"><img data-l="en" src="img/screen-heroes-en.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Hero cards with power, spells and gear"><img data-l="bg" src="img/screen-heroes-bg.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Карти на герои със сила, магии и екипировка"><figcaption><b><span data-l="en">Raise your heroes</span><span data-l="bg">Развивай героите си</span></b><span data-l="en">Levels, spells and gear for each.</span><span data-l="bg">Нива, магии и екипировка за всеки.</span></figcaption></figure>
+   <figure class="reveal"><img data-l="en" src="img/screen-gear-en.webp" width="540" height="1168" loading="lazy" decoding="async" alt="The equipment screen with nine slots and rare items"><img data-l="bg" src="img/screen-gear-bg.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Екранът на екипировката с девет места и редки предмети"><figcaption><b><span data-l="en">Dress for war</span><span data-l="bg">Въоръжи се</span></b><span data-l="en">Nine slots, items up to mythic.</span><span data-l="bg">Девет места, предмети до митични.</span></figcaption></figure>
+   <figure class="reveal"><img data-l="en" src="img/screen-city-en.webp" width="540" height="1168" loading="lazy" decoding="async" alt="The town in the evening with torches, a golden tree and the fountain of Chaos"><img data-l="bg" src="img/screen-city-bg.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Градът вечер с факли, златно дърво и фонтана на Хаоса"><figcaption><b><span data-l="en">Your town</span><span data-l="bg">Твоят град</span></b><span data-l="en">It changes with the hour of the day.</span><span data-l="bg">Променя се според часа на деня.</span></figcaption></figure>
+   <figure class="reveal"><img data-l="en" src="img/screen-map-en.webp" width="540" height="1168" loading="lazy" decoding="async" alt="The map of a chapter with its levels and chests"><img data-l="bg" src="img/screen-map-bg.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Картата на глава с нивата и сандъците ѝ"><figcaption><b><span data-l="en">March on the map</span><span data-l="bg">Поход по картата</span></b><span data-l="en">Ten levels and a god in every chapter.</span><span data-l="bg">Десет нива и бог във всяка глава.</span></figcaption></figure>
+   <figure class="reveal"><img data-l="en" src="img/screen-duel-en.webp" width="540" height="1168" loading="lazy" decoding="async" alt="A card duel in the Pyramid of Fate"><img data-l="bg" src="img/screen-duel-bg.webp" width="540" height="1168" loading="lazy" decoding="async" alt="Картов дуел в Пирамидата на съдбата"><figcaption><b><span data-l="en">Pyramid of Fate</span><span data-l="bg">Пирамидата на съдбата</span></b><span data-l="en">A duel with cards, one on one.</span><span data-l="bg">Дуел с карти, един срещу един.</span></figcaption></figure>
   </div>
   <p class="swipe" aria-hidden="true"><span data-l="en">Swipe to see more</span><span data-l="bg">Плъзни, за да видиш още</span></p>
  </section>
@@ -696,7 +781,7 @@ html[lang="bg"] h1 span.g{letter-spacing:.1em}
 
   /* ---------- language ---------- */
   var btns=doc.querySelectorAll('.lang button');
-  function setLang(l){lang=l;root.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});try{localStorage.setItem('ma-lang',l);}catch(e){}if(window.__abLang)window.__abLang();doc.querySelectorAll('img[data-alt-bg]').forEach(function(im){if(!im.dataset.altEn)im.dataset.altEn=im.alt;im.alt=l==='bg'?im.dataset.altBg:im.dataset.altEn;});}
+  function setLang(l){lang=l;root.lang=l;btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l));});try{localStorage.setItem('ma-lang',l);}catch(e){}if(window.__abLang)window.__abLang();if(window.__clipLang)window.__clipLang();doc.querySelectorAll('img[data-alt-bg]').forEach(function(im){if(!im.dataset.altEn)im.dataset.altEn=im.alt;im.alt=l==='bg'?im.dataset.altBg:im.dataset.altEn;});}
   var l0='en';try{l0=localStorage.getItem('ma-lang')||((navigator.language||'').toLowerCase().indexOf('bg')===0?'bg':'en');}catch(e){}
   setLang(l0==='bg'?'bg':'en');
   btns.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
@@ -788,6 +873,12 @@ html[lang="bg"] h1 span.g{letter-spacing:.1em}
     fr.addEventListener('click',toggle);
     b.addEventListener('click',function(e){e.stopPropagation();toggle(e);});
   });
+  var row=doc.querySelector('.clips'), near=false;
+  function posters(){vids.forEach(function(v){if(v.dataset.poster&&v.offsetWidth){v.poster=v.dataset.poster;delete v.dataset.poster;}});}
+  window.__clipLang=function(){if(near)posters();};
+  if(row&&'IntersectionObserver' in window){
+    var po=new IntersectionObserver(function(es){if(es[0].isIntersecting){near=true;posters();po.disconnect();}},{rootMargin:'900px'});po.observe(row);
+  }else{near=true;posters();}
   if(!reduce&&'IntersectionObserver' in window){
     var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.dataset.userPaused){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}}else{v.pause();}});},{threshold:0.35});
     vids.forEach(function(v){v.muted=true;vo.observe(v);});
